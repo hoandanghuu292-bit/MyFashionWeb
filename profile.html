@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản của tôi - CCMK Fashion</title>
+    <link rel="icon" href="https://via.placeholder.com/32/ed1c24/ffffff?text=CK">
+
+    <!-- Thư viện -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style-premium.css">
+
+    <style>
+        /* PROFILE SPECIFIC CSS */
+        .profile-container {
+            max-width: 1200px;
+            margin: 120px auto 50px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .profile-sidebar {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            align-self: start;
+        }
+
+        .user-card {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            background: #ed1c24;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #f5f5f5;
+            color: #ed1c24;
+            font-weight: 600;
+        }
+
+        .profile-content h2 {
+            margin-bottom: 20px;
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* TABLE STYLES */
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .order-table th {
+            text-align: left;
+            padding: 15px;
+            background: #f9f9f9;
+            border-bottom: 2px solid #eee;
+            font-weight: 600;
+        }
+
+        .order-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .st-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .st-shipping {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        .st-done {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .st-cancel {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .btn-view {
+            padding: 5px 10px;
+            border: 1px solid #333;
+            background: white;
+            color: #333;
+            /* Force black text */
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-view:hover {
+            background: #333;
+            color: white;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 600px;
+            max-width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="main-header">
+        <a href="index.html" class="logo-box">
+            <div class="logo-sq">CK</div>
+            <div class="logo-text">CCMK STORE</div>
+        </a>
+
+        <div class="nav-center">
+            <div class="nav-item" onclick="window.location.href='index.html'">TRANG CHỦ</div>
+            <div class="nav-item" onclick="window.location.href='index.html'">CỬA HÀNG</div>
+            <div class="nav-item"><a href="contact.html" style="color:inherit; text-decoration:none">LIÊN HỆ</a></div>
+        </div>
+
+        <div class="header-icons">
+            <div id="user-area"><a href="#" class="icon-btn"><i class="fa-regular fa-user"></i></a></div>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <!-- SIDEBAR -->
+        <aside class="profile-sidebar">
+            <div class="user-card">
+                <div class="user-avatar" id="avatar-char">U</div>
+                <h3 id="user-name" style="font-size:16px;">User Name</h3>
+                <p id="user-email" style="color:#888; font-size:13px;">user@example.com</p>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="active" onclick="showSection('orders')"><i class="fa-solid fa-clock-rotate-left"></i>
+                    Lịch sử mua hàng</a>
+                <a href="#" onclick="showSection('info')"><i class="fa-solid fa-user-gear"></i> Thông tin tài khoản</a>
+                <a href="#" onclick="logout()" style="color:#ed1c24"><i class="fa-solid fa-right-from-bracket"></i> Đăng
+                    xuất</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="profile-content">
+            <!-- SECTION ORDERS -->
+            <div id="section-orders">
+                <h2>Lịch sử đơn hàng</h2>
+                <div style="overflow-x:auto;">
+                    <table class="order-table">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Ngày đặt</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="order-list">
+                            <tr>
+                                <td colspan="5" style="text-align:center; padding:30px">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION INFO -->
+            <div id="section-info" style="display:none; max-width:600px">
+                <h2>Cập nhật thông tin</h2>
+                <div style="display:flex; flex-direction:column; gap:15px">
+                    <div>
+                        <label style="font-weight:bold; display:block; margin-bottom:5px">Họ và tên</label>
+                        <input type="text" id="up-name"
+                            style="width:100%; padding:10px; border:1px solid #ddd; border-radius:4px">
+                    </div>
+                    <div>
+                        <label style="font-weight:bold; display:block; margin-bottom:5px">Email</label>
+                        <input type="text" id="up-email" disabled
+                            style="width:100%; padding:10px; border:1px solid #ddd; border-radius:4px; background:#f5f5f5">
+                    </div>
+                    <div>
+                        <label style="font-weight:bold; display:block; margin-bottom:5px">Số điện thoại</label>
+                        <input type="text" id="up-phone"
+                            style="width:100%; padding:10px; border:1px solid #ddd; border-radius:4px">
+                    </div>
+                    <div>
+                        <label style="font-weight:bold; display:block; margin-bottom:5px">Địa chỉ nhận hàng</label>
+                        <textarea id="up-address" rows="3"
+                            style="width:100%; padding:10px; border:1px solid #ddd; border-radius:4px"></textarea>
+                    </div>
+
+                    <div style="margin-top:20px; border-top:1px solid #eee; padding-top:20px">
+                        <label style="font-weight:bold; display:block; margin-bottom:5px">Đổi mật khẩu (Bỏ trống nếu
+                            không đổi)</label>
+                        <input type="password" id="up-pass" placeholder="Mật khẩu mới..."
+                            style="width:100%; padding:10px; border:1px solid #ddd; border-radius:4px">
+                    </div>
+
+                    <button onclick="updateProfile()" class="btn-black"
+                        style="background:#ed1c24; border:none; margin-top:10px; padding:12px; color:white; font-weight:bold; cursor:pointer; width:100%">LƯU
+                        THAY ĐỔI</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ORDER DETAIL MODAL -->
+    <div class="modal" id="order-modal">
+        <div class="modal-content">
+            <span onclick="document.getElementById('order-modal').style.display='none'"
+                style="position:absolute; top:20px; right:20px; font-size:24px; cursor:pointer">&times;</span>
+            <h3 style="margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:10px">Chi tiết đơn hàng #<span
+                    id="modal-order-id"></span></h3>
+
+            <div id="modal-items"></div>
+
+            <div style="margin-top:20px; text-align:right; font-weight:bold; font-size:16px;">
+                Tổng cộng: <span id="modal-total" style="color:#ed1c24"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RETURN MODAL -->
+    <div class="modal" id="return-modal">
+        <div class="modal-content" style="width: 500px;">
+            <span onclick="document.getElementById('return-modal').style.display='none'"
+                style="position:absolute; top:20px; right:20px; font-size:24px; cursor:pointer">&times;</span>
+            <h3 style="margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:10px">Yêu Cầu Trả Hàng</h3>
+
+            <p style="margin-bottom:10px">Vui lòng nhập lý do trả hàng:</p>
+            <textarea id="return-reason" rows="4"
+                style="width:100%; padding:10px; border:1px solid #ddd; border-radius:4px; margin-bottom:15px;"
+                placeholder="VD: Sai size, sản phẩm lỗi..."></textarea>
+
+            <button onclick="submitReturn()" class="btn-black"
+                style="background:#ed1c24; border:none; width:100%; padding:10px; color:white; font-weight:bold; cursor:pointer">GỬI
+                YÊU CẦU</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>CCMK STORE</h3>
+                <p>Thương hiệu thời trang tối giản.</p>
+            </div>
+            <div class="footer-col">
+                <h4>LIÊN KẾT</h4>
+                <a href="index.html">Trang chủ</a>
+            </div>
+            <div class="footer-col">
+                <h4>THÔNG TIN</h4>
+                <p>123 Cầu Giấy, Hà Nội</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CCMK Fashion.</p>
+        </div>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script>
+        // AUTH CHECK
+        const currentUser = JSON.parse(localStorage.getItem('user'));
+        if (!currentUser) {
+            window.location.href = 'login.html';
+        }
+
+        // INIT USER INFO
+        document.getElementById('user-name').innerText = currentUser.FullName;
+        document.getElementById('user-email').innerText = currentUser.Email || "Chưa cập nhật email";
+        document.getElementById('avatar-char').innerText = currentUser.FullName.charAt(0).toUpperCase();
+
+        // LOAD DATA TO FORM
+        document.getElementById('up-name').value = currentUser.FullName || '';
+        document.getElementById('up-email').value = currentUser.Email || '';
+        document.getElementById('up-phone').value = currentUser.Phone || '';
+        document.getElementById('up-address').value = currentUser.Address || '';
+
+        // --- TABS LOGIC ---
+        function showSection(sec) {
+            document.getElementById('section-orders').style.display = 'none';
+            document.getElementById('section-info').style.display = 'none';
+            document.getElementById('section-' + sec).style.display = 'block';
+
+            // Active menu logic
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            if (sec === 'orders') document.querySelector('.sidebar-menu a:nth-child(1)').classList.add('active');
+            if (sec === 'info') document.querySelector('.sidebar-menu a:nth-child(2)').classList.add('active');
+        }
+
+        async function updateProfile() {
+            const name = document.getElementById('up-name').value;
+            const phone = document.getElementById('up-phone').value;
+            const address = document.getElementById('up-address').value;
+            const pass = document.getElementById('up-pass').value;
+
+            if (!name) return alert("Vui lòng nhập tên!");
+
+            try {
+                const res = await fetch(`http://127.0.0.1:5000/api/users/${currentUser.UserID}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName: name, phone, address, password: pass })
+                });
+                const data = await res.json();
+
+                if (res.status === 403) {
+                    alert(data.message);
+                    localStorage.removeItem('user');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                if (data.success) {
+                    // Update LocalStorage
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    showSuccess("Đã cập nhật thành công!");
+                    location.reload();
+                } else {
+                    showError("Lỗi: " + data.message);
+                }
+            } catch (e) {
+                showError("Lỗi Server");
+            }
+        }
+
+        // RETURN LOGIC
+        let currentReturnOrderId = null;
+
+        function openReturnModal(orderId) {
+            currentReturnOrderId = orderId;
+            document.getElementById('return-reason').value = '';
+            document.getElementById('return-modal').style.display = 'flex';
+        }
+
+        async function submitReturn() {
+            const reason = document.getElementById('return-reason').value;
+            if (!reason) return showError("Vui lòng nhập lý do trả hàng!");
+
+            if (!confirm("Xác nhận gửi yêu cầu trả hàng?")) return;
+
+            try {
+                const res = await fetch('/api/returns/request', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: currentUser.UserID, orderId: currentReturnOrderId, reason: reason })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showSuccess(data.message);
+                    document.getElementById('return-modal').style.display = 'none';
+                    loadOrders(); // Reload list
+                } else {
+                    alert(data.message);
+                }
+            } catch (e) {
+                alert("Lỗi Server");
+            }
+        }
+
+        // LOAD ORDERS
+        async function loadOrders() {
+            try {
+                const res = await fetch(`http://127.0.0.1:5000/api/orders/history?userId=${currentUser.UserID}`);
+                const orders = await res.json();
+
+                const list = document.getElementById('order-list');
+                list.innerHTML = '';
+
+                if (orders.length === 0) {
+                    list.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:30px">Bạn chưa có đơn hàng nào. <a href="index.html" style="color:#ed1c24; text-weight:bold">Mua ngay</a></td></tr>';
+                    return;
+                }
+
+                orders.forEach(o => {
+                    const date = new Date(o.OrderDate).toLocaleDateString('vi-VN');
+
+                    let stClass = 'st-shipping';
+                    if (o.Status === 'Chờ xác nhận') stClass = 'st-pending';
+                    else if (o.Status === 'Đã giao') stClass = 'st-done';
+                    else if (o.Status === 'Đã hủy') stClass = 'st-cancel';
+
+                    // Button Logic
+                    let btnAction = `<button class="btn-view" onclick="viewDetail(${o.OrderID}, ${o.TotalAmount})"><i class="fa-regular fa-eye"></i> Xem</button>`;
+
+                    // Return Status Logic
+                    let returnBadge = '';
+
+                    if (o.ReturnStatus) {
+                        // Has return request
+                        let rClass = 'st-pending';
+                        if (o.ReturnStatus === 'Đã hoàn tiền') rClass = 'st-done';
+                        else if (o.ReturnStatus === 'Từ chối') rClass = 'st-cancel';
+
+                        returnBadge = `<br><span class="status-badge ${rClass}" style="margin-top:5px; display:inline-block; font-size:11px"><i class="fa-solid fa-rotate-left"></i> ${o.ReturnStatus}</span>`;
+
+                        // If rejected, maybe allow Re-request? For now, just show status.
+                    } else if (o.Status === 'Đã giao') {
+                        // Eligible for return
+                        btnAction += ` <button class="btn-view" style="color:#e74c3c; border-color:#e74c3c" onclick="openReturnModal(${o.OrderID})"><i class="fa-solid fa-rotate-left"></i> Trả hàng</button>`;
+                    }
+
+                    list.innerHTML += `
+                        <tr>
+                            <td style="font-weight:bold">
+                                #${o.OrderID}
+                                ${returnBadge}
+                            </td>
+                            <td>${date}</td>
+                            <td style="font-weight:600; color:#ed1c24">${o.TotalAmount.toLocaleString()} đ</td>
+                            <td><span class="status-badge ${stClass}">${o.Status}</span></td>
+                            <td>${btnAction}</td>
+                        </tr>
+                    `;
+                });
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('order-list').innerHTML = '<tr><td colspan="5" style="text-align:center">Lỗi tải dữ liệu</td></tr>';
+            }
+        }
+
+        async function viewDetail(id, total) {
+            document.getElementById('modal-order-id').innerText = id;
+            document.getElementById('modal-total').innerText = total.toLocaleString() + ' đ';
+
+            const container = document.getElementById('modal-items');
+            container.innerHTML = '<p>Đang tải...</p>';
+            document.getElementById('order-modal').style.display = 'flex';
+
+            try {
+                // Reuse existing public/admin API for details? 
+                // Or user specific? The generic /api/orders/:id works if backend allows it.
+                // NOTE: In strict security, we should check ownership. 
+                // Detailed API: GET /api/orders/:id (Assuming it returns items)
+
+                const res = await fetch(`http://127.0.0.1:5000/api/orders/${id}`);
+                const items = await res.json();
+
+                container.innerHTML = '';
+                items.forEach(item => {
+                    container.innerHTML += `
+                        <div style="display:flex; gap:15px; margin-bottom:15px; padding-bottom:15px; border-bottom:1px solid #eee;">
+                            <img src="${item.ImageURL}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">
+                            <div>
+                                <div style="font-weight:bold">${item.Name}</div>
+                                <div style="color:#666; font-size:13px">Size: ${item.Size} | SL: ${item.Quantity}</div>
+                                <div style="font-weight:600; color:#ed1c24">${item.Price.toLocaleString()} đ</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+            } catch (e) {
+                container.innerHTML = 'Lỗi tải chi tiết';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+
+        loadOrders();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,452 @@
+/* ========================================
+   PRODUCT DETAIL PAGE - MINIMALIST LUXURY
+   Ultra-clean, high-end aesthetic
+======================================== */
+
+/* === TYPOGRAPHY === */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap');
+
+/* Override body for PDP */
+.modal body,
+.product-modal-content {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    color: #1a1a1a;
+    letter-spacing: 0.02em;
+}
+
+/* === LAYOUT FOUNDATION === */
+.product-modal-content {
+    background: #ffffff;
+    min-height: 100vh;
+    padding: 0;
+    position: relative;
+}
+
+.pm-breadcrumb {
+    padding: 24px 5%;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #999;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.pm-breadcrumb a {
+    color: #999;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.pm-breadcrumb a:hover {
+    color: #000;
+}
+
+.pm-breadcrumb span {
+    margin: 0 12px;
+    color: #ddd;
+}
+
+/* === GRID LAYOUT === */
+.pm-grid-wrapper {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    min-height: calc(100vh - 70px);
+}
+
+/* === IMAGE SECTION (LEFT) === */
+.pm-image-section {
+    background: #fafafa;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+#pm-img {
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: cover;
+    background: #fff;
+    border: none;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+#pm-thumbnails {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 8px 0;
+    scrollbar-width: none;
+}
+
+#pm-thumbnails::-webkit-scrollbar {
+    display: none;
+}
+
+#pm-thumbnails img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+    border: 1px solid #e0e0e0;
+}
+
+#pm-thumbnails img:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* === INFO SECTION (RIGHT) === */
+.pm-info-section {
+    padding: 60px 80px 100px 60px;
+    background: #fff;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+/* === TYPOGRAPHY IN INFO === */
+.pm-title-large {
+    font-size: 32px;
+    font-weight: 200;
+    letter-spacing: 0.03em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: #000;
+    line-height: 1.2;
+}
+
+.pm-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    font-size: 13px;
+}
+
+.pm-stars {
+    color: #c9a961;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.pm-review-count {
+    color: #999;
+    text-decoration: none;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.pm-review-count:hover {
+    border-bottom: 1px solid #000;
+    color: #000;
+}
+
+/* === PRICING === */
+.pm-price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.pm-current-price {
+    font-size: 28px;
+    font-weight: 300;
+    color: #000;
+    letter-spacing: 0.02em;
+}
+
+.pm-old-price {
+    font-size: 18px;
+    color: #bbb;
+    text-decoration: line-through;
+    font-weight: 200;
+}
+
+/* === SOCIAL PROOF === */
+.pm-social-proof {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* === ACCORDIONS === */
+.product-accordion {
+    margin: 0 0 48px 0;
+    border-top: 1px solid #f0f0f0;
+}
+
+.acc-item {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.acc-header {
+    padding: 20px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 400;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #000;
+    transition: opacity 0.2s;
+}
+
+.acc-header:hover {
+    opacity: 0.6;
+}
+
+.acc-header i {
+    font-size: 10px;
+    transition: transform 0.3s ease;
+}
+
+.acc-item.open .acc-header i {
+    transform: rotate(180deg);
+}
+
+.acc-body {
+    display: none;
+    padding: 0 0 24px 0;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 90%;
+}
+
+.acc-item.open .acc-body {
+    display: block;
+    animation: fadeInDown 0.3s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === SELECTORS === */
+.pm-selector-section {
+    margin-bottom: 40px;
+}
+
+.control-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    color: #000;
+    font-weight: 500;
+}
+
+/* Color Swatches */
+.color-swatch-pro {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.color-swatch-pro:hover {
+    border-color: #000;
+    transform: scale(1.05);
+}
+
+.color-swatch-pro.selected {
+    border: 2px solid #000;
+    box-shadow: 0 0 0 1px #fff, 0 0 0 3px #000;
+}
+
+.color-swatch-inner {
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+}
+
+/* Size Buttons */
+.size-option-pro {
+    min-width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    padding: 0 16px;
+}
+
+.size-option-pro:hover {
+    border-color: #000;
+    background: #fafafa;
+}
+
+.size-option-pro.selected {
+    border: 2px solid #000;
+    background: #000;
+    color: #fff;
+    font-weight: 500;
+}
+
+.size-option-pro.disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    pointer-events: none;
+}
+
+/* === ACTIONS (CTA) === */
+.modal-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #f0f0f0;
+}
+
+#quantity-input {
+    width: 100%;
+    height: 60px;
+    text-align: center;
+    border: 1px solid #d0d0d0;
+    font-size: 16px;
+    font-weight: 300;
+    color: #000;
+    background: #fff;
+    transition: border-color 0.3s ease;
+}
+
+#quantity-input:focus {
+    outline: none;
+    border-color: #000;
+}
+
+.btn-cta-primary {
+    flex: 1;
+    height: 60px;
+    background: #000;
+    color: #fff;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cta-primary:hover {
+    background: #333;
+    letter-spacing: 0.2em;
+}
+
+.btn-cta-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-wishlist-icon {
+    width: 60px;
+    height: 60px;
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    color: #000;
+}
+
+.btn-wishlist-icon:hover {
+    border-color: #000;
+    background: #000;
+    color: #fff;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1200px) {
+    .pm-grid-wrapper {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .pm-image-section {
+        position: relative;
+        height: auto;
+        padding: 40px 5%;
+    }
+
+    #pm-img {
+        max-height: 60vh;
+    }
+
+    .pm-info-section {
+        height: auto;
+        padding: 40px 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .pm-title-large {
+        font-size: 24px;
+    }
+
+    .pm-current-price {
+        font-size: 22px;
+    }
+
+    .pm-image-section {
+        padding: 24px 5%;
+    }
+
+    .pm-info-section {
+        padding: 24px 5%;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .btn-wishlist-icon {
+        width: 100%;
+    }
+}

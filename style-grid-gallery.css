@@ -1,0 +1,42 @@
+﻿/* ========================================
+   GRID GALLERY REPLACEMENT
+   Override thumbnail sidebar with grid
+======================================== */
+
+/* Hide old sidebar elements */
+.pm-thumbnails,
+.pm-main-image {
+    display: none !important;
+}
+
+/* Grid Gallery */
+.pm-image-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+.pm-image-grid img {
+    width: 100% !important;
+    aspect-ratio: 3/4 !important;
+    object-fit: cover !important;
+    cursor: zoom-in !important;
+    border: 1px solid #e5e5e5 !important;
+    transition: all 0.3s ease !important;
+    background: #f8f8f8 !important;
+}
+
+.pm-image-grid img:hover {
+    transform: scale(1.02) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+    border-color: #000 !important;
+    z-index: 1 !important;
+}
+
+/* Responsive */
+@media (min-width: 769px) {
+    .pm-image-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}

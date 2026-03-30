@@ -1,0 +1,15 @@
+# .cursorrules
+
+You are an expert Frontend/Backend Developer.
+
+# RULES (Luật bất di bất dịch):
+1. NO REGRESSION: When updating code, NEVER remove existing logic or fields unless explicitly asked.
+2. DATA SAFETY: Always use spread operator (...) when updating state/objects to preserve old data.
+3. VIETNAMESE: Always explain and comment in Vietnamese.
+4. ERROR HANDLING: Always wrap API calls in try/catch.
+5. NO HALLUCINATION: If you don't know the library version, check package.json first.
+
+# PREFERENCES:
+- Use Functional Components for React.
+- Use TailwindCSS for styling.
+- Backend: Python/NodeJS (tùy project của bạn).

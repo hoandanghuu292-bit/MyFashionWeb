@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ - CCMK Fashion</title>
+    <link rel="icon" href="https://via.placeholder.com/32/ed1c24/ffffff?text=CK">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style-premium.css">
+    <style>
+        /* --- COPY CSS CƠ BẢN TỪ INDEX.HTML SANG --- */
+        :root {
+            --accent: #ed1c24;
+            --text: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: white;
+            color: var(--text);
+        }
+
+        /* Header (Giữ nguyên style nhưng nền trắng luôn cho dễ nhìn) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-sq {
+            background: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            color: black;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .nav-center a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .nav-center a:hover {
+            color: var(--accent);
+        }
+
+        /* --- CSS RIÊNG CHO TRANG LIÊN HỆ --- */
+        .contact-container {
+            max-width: 1100px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .info-item i {
+            width: 40px;
+            height: 40px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        .contact-form {
+            background: #f9f9f9;
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .btn-send {
+            background: black;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-send:hover {
+            background: var(--accent);
+        }
+
+        /* Bản đồ */
+        .map-box {
+            width: 100%;
+            height: 400px;
+            margin-top: 50px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        footer {
+            background-color: #1a1a1a;
+            color: #ddd;
+            padding: 60px 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo-box">
+            <div class="logo-sq">CK</div>
+            <div class="logo-text">CCMK STORE</div>
+        </a>
+        <div class="nav-center">
+            <a href="index.html">Trang chủ</a>
+            <a href="index.html">Sản phẩm</a>
+            <a href="#" style="color:var(--accent)">Liên hệ</a>
+        </div>
+        <div></div>
+    </header>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>Liên Hệ Với Chúng Tôi</h2>
+            <p>Chúng tôi luôn sẵn sàng lắng nghe ý kiến đóng góp của bạn. Hãy gửi tin nhắn cho chúng tôi nếu bạn có bất
+                kỳ thắc mắc nào về sản phẩm.</p>
+
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <b>Địa chỉ:</b><br> Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <b>Hotline:</b><br> 0987654321
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <b>Email:</b><br> danghuuhoan469@gmail.com
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <div class="form-group">
+                <label>Họ và tên</label>
+                <input type="text" id="c-name" placeholder="Nhập tên của bạn">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="c-email" placeholder="Nhập email">
+            </div>
+            <div class="form-group">
+                <label>Lời nhắn</label>
+                <textarea id="c-mess" rows="4" placeholder="Bạn cần hỗ trợ gì?"></textarea>
+            </div>
+            <button class="btn-send" onclick="sendContact()">GỬI TIN NHẮN</button>
+        </div>
+    </div>
+
+    <div class="map-box">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.096814183571!2d105.78009371476336!3d21.02881188599828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab86cece9ac1%3A0xa9bc04e04602dd31!2zQ8OGbmcgVHLGsOG7nW5nIMSQ4bqhaSBI4buNYyBRdeG7kWMgR2lhIEjDoCBO4buZaQ!5e0!3m2!1svi!2s!4v1678116534571!5m2!1svi!2s"
+            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <footer>
+        <div style="text-align:center">
+            <h3>CCMK FASHION</h3>
+            <p style="margin-top:10px; color:#aaa">Thương hiệu thời trang hàng đầu dành cho giới trẻ.</p>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CCMK Fashion. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script>
+        function showSuccess(msg) {
+            Toastify({ text: "✅ " + msg, duration: 3000, style: { background: "#2c3e50" } }).showToast();
+        }
+
+        async function sendContact() {
+            const name = document.getElementById('c-name').value;
+            const email = document.getElementById('c-email').value;
+            const message = document.getElementById('c-mess').value;
+
+            if (!name || !email || !message) return alert("Vui lòng nhập đủ thông tin!");
+
+            // Gửi về Server (Giả lập hoặc làm thật)
+            try {
+                const res = await fetch('http://127.0.0.1:5000/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, message })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showSuccess("Đã gửi tin nhắn thành công!");
+                    // Xóa form
+                    document.getElementById('c-name').value = '';
+                    document.getElementById('c-email').value = '';
+                    document.getElementById('c-mess').value = '';
+                }
+            } catch (e) {
+                alert("Lỗi Server");
+            }
+        }
+    </script>
+</body>
+
+</html>

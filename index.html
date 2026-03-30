@@ -1,0 +1,725 @@
+�<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCMK Fashion - Official Store</title>
+    <meta name="description" content="Thời trang cao cấp CCMK - Trải nghiệm mua sắm tuyệt vời. Hàng mới cực đỉnh, giao nhanh toàn quốc.">
+    <meta name="keywords" content="thời trang nam nữ, CCMK fashion, mua quần áo online, thời trang cao cấp">
+    <meta name="author" content="CCMK">
+    <meta property="og:title" content="CCMK Fashion - Official Store">
+    <meta property="og:description" content="Khám phá ngay thời trang cao cấp từ CCMK.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo="> <!-- Empty favicon to prevent error -->
+
+    <!-- Thư vi�!n -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Swiper.js Carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link rel="stylesheet" href="style-premium.css">
+    <link rel="stylesheet" href="style-uniqlo.css">
+    <link rel="stylesheet" href="style-grid-gallery.css">
+    <link rel="stylesheet" href="style-swiper-carousel.css">
+    <link rel="stylesheet" href="style-vame-pdp.css">
+
+    <!-- API Configuration -->
+    <script src="config.js"></script>
+
+    <style>
+        /* --- CSS MEGA MENU --- */
+    </style>
+</head>
+
+<body>
+
+    <header id="main-header">
+        <a href="index.html" class="logo-box">
+            <div class="logo-sq">CK</div>
+            <div class="logo-text">CCMK STORE</div>
+        </a>
+
+        <!-- MENU CHÍNH -->
+        <div class="nav-center">
+            <div class="nav-item" onclick="switchView('All', 'All')">TRANG CHỦ</div>
+            <!-- 2. MENU NAM -->
+            <div class="nav-item">
+                NAM
+                <div class="mega-menu">
+                    <div class="mm-content" id="menu-nam-render"></div>
+                </div>
+            </div>
+            <!-- 1. MENU NỮ -->
+            <div class="nav-item">
+                NỮ
+                <div class="mega-menu">
+                    <div class="mm-content" id="menu-nu-render"></div>
+                </div>
+            </div>
+            <div class="nav-item"><a href="contact.html" style="color:inherit; text-decoration:none">LIÊN HỆ</a></div>
+        </div>
+
+        <div class="header-icons">
+            <div class="header-search-bar">
+                <input type="text" id="header-search-input" placeholder="Tìm kiếm sản phẩm..."
+                    onkeyup="debouncedSearch()">
+            </div>
+            <div class="icon-btn" onclick="openCart()" style="position: relative;">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge"
+                    style="position: absolute; top: -8px; right: -8px; background: red; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">0</span>
+            </div>
+            <div id="user-area"><a href="login.html" class="icon-btn"><i class="fa-regular fa-user"></i></a></div>
+        </div>
+    </header>
+
+    <!-- PHẦN TRANG CHỦ -->
+    <div id="home-view">
+        <section class="hero">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source
+                    src="https://image.uniqlo.com/UQ/ST3/eu/imagesother/2025/homepage/11-nov/holiday/pc-l1-holiday-2025.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>HOLIDAY COLLECTION</h1>
+                <p>Phong cách tối giản, chất lượng đỉnh cao</p>
+            </div>
+            <div class="floating-bar">
+                <button class="float-btn"
+                    onclick="document.getElementById('home-products').scrollIntoView({behavior:'smooth'})"><i
+                        class="fa-solid fa-arrow-down"></i></button>
+            </div>
+        </section>
+
+        <h2 style="text-align:center; margin-top:80px; letter-spacing:2px">SẢN PHẨM MỚI</h2>
+
+        <div class="container" id="home-products">
+            <div id="loading-spinner" style="text-align:center; padding: 50px; width: 100%;">
+                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 40px; color: #ed1c24;"></i>
+                <p style="margin-top: 10px; color: #666;">Đang tải dữ liệu...</p>
+            </div>
+        </div>
+        <div style="text-align:center; margin-bottom: 50px;">
+            <button id="load-more-btn" onclick="loadMore()"
+                style="padding: 10px 30px; background: white; border: 1px solid #333; cursor: pointer; font-weight: bold;">XEM
+                THÊM</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DYNAMIC CONFIG ---
+        // Fetch logo/banner from server
+        fetch('/api/config')
+            .then(res => res.json())
+            .then(data => {
+                if (data.LogoText) {
+                    document.querySelector('.logo-sq').innerText = data.LogoText;
+                    document.querySelector('.logo-text').innerText = data.LogoSubText;
+                }
+                if (data.BannerUrl) {
+                    const video = document.querySelector('.hero-video');
+                    const hero = document.querySelector('.hero');
+
+                    if (data.BannerUrl.match(/\.(mp4|webm)$/i)) {
+                        video.querySelector('source').src = data.BannerUrl;
+                        video.load();
+                    } else {
+                        // Image banner
+                        video.style.display = 'none';
+                        hero.style.backgroundImage = `url('${data.BannerUrl}')`;
+                        hero.style.backgroundSize = 'cover';
+                        hero.style.backgroundPosition = 'center';
+                }
+                }
+            })
+            .catch(e => {
+                console.log('Config Load Error:', e);
+                // Errors here might not stop the app, but worth noting
+            });
+
+        // GLOBAL ERROR HANDLER FOR MOBILE DEBUGGING
+        window.addEventListener('unhandledrejection', function(event) {
+            const spinner = document.getElementById('loading-spinner');
+            if(spinner) {
+               spinner.innerHTML = `<p style="color:red; padding:20px;">⚠️ Lỗi: ${event.reason}</p>`;
+            }
+        });
+    </script>
+
+
+    <!-- PHẦN DANH MỤC + BỘ LỌC -->
+    <div id="category-view" style="display:none;">
+        <div class="category-layout">
+            <!-- DANH MỤC SIDEBAR VẪN C� -->
+            <aside class="sidebar">
+                <h3 id="cat-title" style="border-bottom: 2px solid black; padding-bottom: 10px; margin-bottom: 20px;">
+                    DANH MỤC</h3>
+                <div id="sidebar-filters" class="sidebar-list"></div>
+            </aside>
+
+            <!-- PHẦN CHÍNH (SẢN PHẨM + BỘ LỌC) -->
+            <div class="main-content">
+                <h3 id="cat-header" style="margin-bottom: 20px; font-weight: 300;">Tất cả sản phẩm</h3>
+
+                <!-- BỘ LỌC NÂNG CAO - NGANG -->
+                <div id="advanced-filters"
+                    style="display:flex; gap:15px; margin-bottom:30px; padding:15px; background:#f9f9f9; border-radius:8px; flex-wrap:wrap; align-items:center;">
+
+                    <!-- KHOẢNG GIÁ - PHÂN KHÚC -->
+                    <div class="filter-item-inline">
+                        <label style="font-weight:bold; margin-right:10px;">🎯 Giá:</label>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button class="price-segment-btn-inline" onclick="setPriceRange(0, 500000)" data-min="0"
+                                data-max="500000">Dưới 500K</button>
+                            <button class="price-segment-btn-inline" onclick="setPriceRange(500000, 1000000)"
+                                data-min="500000" data-max="1000000">500K-1M</button>
+                            <button class="price-segment-btn-inline" onclick="setPriceRange(1000000, 2000000)"
+                                data-min="1000000" data-max="2000000">1M-2M</button>
+                            <button class="price-segment-btn-inline" onclick="setPriceRange(2000000, 10000000)"
+                                data-min="2000000" data-max="10000000">2M+</button>
+                            <button class="price-segment-btn-inline" onclick="setPriceRange(null, null)">Tất cả</button>
+                        </div>
+                        <input type="hidden" id="price-min" value="0">
+                        <input type="hidden" id="price-max" value="10000000">
+                    </div>
+
+                    <!-- MìU SẮC -->
+                    <div class="filter-item-inline">
+                        <label style="font-weight:bold; margin-right:10px;">🎨 Màu sắc:</label>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="color-filter">
+                            <button class="color-btn" data-color="all" onclick="filterByColor('all')"
+                                style="padding:8px 15px; background:#fff; border:2px solid #333; cursor:pointer; border-radius:5px; font-size:12px;">
+                                Tất cả
+                            </button>
+                            <button class="color-btn" data-color="Đen" onclick="filterByColor('Đen')"
+                                style="background:#000; border:2px solid #ddd; width:35px; height:35px; border-radius:50%; cursor:pointer;"
+                                title="Đen"></button>
+                            <button class="color-btn" data-color="Trắng" onclick="filterByColor('Trắng')"
+                                style="background:#fff; border:2px solid #333; width:35px; height:35px; border-radius:50%; cursor:pointer;"
+                                title="Trắng"></button>
+                            <button class="color-btn" data-color="Xám" onclick="filterByColor('Xám')"
+                                style="background:#808080; border:2px solid #ddd; width:35px; height:35px; border-radius:50%; cursor:pointer;"
+                                title="Xám"></button>
+                            <button class="color-btn" data-color="Đỏ" onclick="filterByColor('Đỏ')"
+                                style="background:#e74c3c; border:2px solid #ddd; width:35px; height:35px; border-radius:50%; cursor:pointer;"
+                                title="Đỏ"></button>
+                            <button class="color-btn" data-color="Xanh dương" onclick="filterByColor('Xanh dương')"
+                                style="background:#3498db; border:2px solid #ddd; width:35px; height:35px; border-radius:50%; cursor:pointer;"
+                                title="Xanh dương"></button>
+                            <button class="color-btn" data-color="Xanh lá" onclick="filterByColor('Xanh lá')"
+                                style="background:#27ae60; border:2px solid #ddd; width:35px; height:35px; border-radius:50%; cursor:pointer;"
+                                title="Xanh lá"></button>
+                            <button class="color-btn" data-color="Vàng" onclick="filterByColor('Vàng')"
+                                style="background:#f1c40f; border:2px solid #ddd; width:35px; height:35px; border-radius:50%; cursor:pointer;"
+                                title="Vàng"></button>
+                            <button class="color-btn" data-color="Hồng" onclick="filterByColor('Hồng')"
+                                style="background:#ff69b4; border:2px solid #ddd; width:35px; height:35px; border-radius:50%; cursor:pointer;"
+                                title="Hồng"></button>
+                        </div>
+                    </div>
+
+
+                    <!-- SẮP XẾP -->
+                    <div class="filter-item-inline">
+                        <label style="font-weight:bold; margin-right:10px;">📋 Sắp xếp:</label>
+                        <select id="sort-option" class="sort-dropdown-inline" onchange="applyFilters()">
+                            <option value="newest">Mới nhất</option>
+                            <option value="price-asc">Giá: Thấp -> Cao</option>
+                            <option value="price-desc">Giá: Cao -> Thấp</option>
+                            <option value="rating">Rating cao nhất</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- DANH SÁCH SẢN PHẨM -->
+                <div class="container" id="category-products" style="padding: 0;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-overlay" id="search-overlay" style="display:none"><span class="close-search"
+            onclick="toggleSearch()">&times;</span>
+        <div class="search-bar-large"><input type="text" id="search-input" placeholder="Tìm kiếm..."
+                onkeyup="searchProduct()"></div>
+    </div>
+
+    <!-- RECENTLY VIEWED -->
+    <section id="recently-viewed" style="max-width:1200px; margin:50px auto; padding:0₫20px; display:none;">
+        <h2 style="text-align:center; margin-bottom:30px; letter-spacing:2px; font-weight:700;">ĐÃ XEM GẦN ĐÂY</h2>
+        <div id="recently-viewed-products"
+            style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:20px;"></div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>CCMK STORE</h3>
+                <p>Thương hiệu thời trang tối giản.</p>
+
+            </div>
+            <div class="footer-col">
+                <h4>LIÊN KẾT</h4><a href="#" onclick="switchView('All','All')">Trang chủ</a><a href="contact.html"
+                    style="color:#ed1c24">Liên hệ</a>
+            </div>
+            <div class="footer-col">
+                <h4>THÔNG TIN</h4>
+                <p>123 Cầu Giấy, Hà Nội</p>
+                <p>0988.888.888</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CCMK </p>
+        </div>
+    </footer>
+
+    <!-- POPUP CHI TIẾT SẢN PHẨM -->
+    <!-- POPUP CHI TIẾT SẢN PHẨM (FULL PAGE MODE) -->
+    <div class="modal" id="product-modal">
+        <div class="product-modal-content">
+            <!-- Old close button removed, moved to header actions -->
+
+            <!-- MAIN PRODUCT INFO (Centered Grid) -->
+            <!-- BREADCRUMB & HEADER ACTIONS -->
+            <div class="pm-breadcrumb">
+                <div class="pm-breadcrumb-links" id="pm-breadcrumb-links">
+                    <a href="/" onclick="closeModal('product-modal'); return false;" class="breadcrumb-item">
+                        Trang chủ
+                    </a>
+                    <span class="breadcrumb-separator">/</span>
+                    <a href="#" onclick="return false;" class="breadcrumb-item">
+                        Nam
+                    </a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span id="pm-crumb-name" class="breadcrumb-item active">
+                        Tên Sản Phẩm
+                    </span>
+                </div>
+
+                <!-- Search bar removed -->
+
+                <div class="pm-header-actions">
+                    <!-- Search Removed -->
+                    <div class="pm-icon-btn" onclick="openLoginModal()" title="Tài khoản">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <!-- Cart Button - Fixed function name -->
+                    <div class="pm-icon-btn" onclick="openCart()" title="Giỏ hàng" style="position:relative;">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="pm-cart-badge" class="cart-badge-small">0</span>
+                    </div>
+                    <!-- Close Button -->
+                    <div class="pm-icon-btn" onclick="closeModal('product-modal')" title="Đóng"
+                        style="margin-left:10px;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT - Semantic Structure -->
+            <main class="product-container">
+                <!-- Left Column: Product Gallery -->
+                <section class="product-gallery" aria-label="Product Images">
+                    <div class="swiper product-swiper">
+                        <div class="swiper-wrapper" id="swiper-slides">
+                            <!-- Slides will be dynamically rendered from JavaScript -->
+                        </div>
+                        <!-- Navigation -->
+                        <div class="swiper-button-prev" aria-label="Previous image"></div>
+                        <div class="swiper-button-next" aria-label="Next image"></div>
+                        <!-- Pagination dots -->
+                        <div class="swiper-pagination"></div>
+                    </div>
+
+                    <!-- REVIEWS SECTION (Moved here) -->
+                    <div class="pm-reviews-section changed-location">
+                        <h3
+                            style="text-align:left; margin-top:40px; margin-bottom:20px; font-weight:700; font-size:18px; text-transform:uppercase;">
+                            Đánh giá & Nhận xét</h3>
+
+                        <!-- Form Đánh giá -->
+                        <div class="review-form-box" style="padding:0; background:transparent; margin-bottom:20px;">
+                            <div id="star-rating-selector" style="justify-content:flex-start;">
+                                <i class="fa-regular fa-star" data-rating="1" onclick="selectStar(this)"></i>
+                                <i class="fa-regular fa-star" data-rating="2" onclick="selectStar(this)"></i>
+                                <i class="fa-regular fa-star" data-rating="3" onclick="selectStar(this)"></i>
+                                <i class="fa-regular fa-star" data-rating="4" onclick="selectStar(this)"></i>
+                                <i class="fa-regular fa-star" data-rating="5" onclick="selectStar(this)"></i>
+                            </div>
+                            <textarea id="review-comment" rows="3" placeholder="Viết nhận xét..."
+                                style="background:#fff;"></textarea>
+                            <button class="btn-black" onclick="submitReview()">GỬI ĐÁNH GIÁ</button>
+                        </div>
+                        <div id="reviews-list"></div>
+                    </div>
+                </section>
+
+                <section class="product-info" aria-label="Product Details">
+                    <h1 id="pm-title" class="product-title">Tên Sản Phẩm</h1>
+
+                    <!-- Social Proof: Rating & Sold Count -->
+                    <div class="product-rating-bar" id="product-rating-bar" style="display: none;">
+                        <div class="rating-stars" id="rating-stars-display">
+                            <!-- Stars will be rendered by JS -->
+                        </div>
+                        <a href="#reviews" class="rating-count" id="rating-count-link">(0 đánh giá)</a>
+                        <span class="sold-count" id="sold-count-display">🔥 0 đã bán</span>
+                    </div>
+
+                    <div class="product-price">
+                        <span id="pm-price" class="current-price">0₫</span>
+                        <span id="pm-old-price" class="old-price"></span>
+                    </div>
+
+                    <!-- Urgency Cues -->
+                    <div class="urgency-bar" id="urgency-bar" style="display:none;">
+                        <div class="stock-message" id="stock-message">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            <span>Chỉ còn <b id="stock-count">0</b> sản phẩm</span>
+                        </div>
+                        <div class="view-count">
+                            <i class="fa-regular fa-eye"></i>
+                            <span id="view-count-text">12 người đang xem</span>
+                        </div>
+                    </div>
+
+                    <!-- Color Selector -->
+                    <div class="product-option">
+                        <label class="option-label">Màu Sắc</label>
+                        <div id="color-container" class="option-values"></div>
+                    </div>
+
+                    <!-- Size Selector -->
+                    <div class="product-option">
+                        <label class="option-label">Kích Thước</label>
+                        <div id="size-container" class="option-values"></div>
+                        <button class="size-guide-btn"
+                            onclick="document.getElementById('size-chart-modal').style.display='flex'"
+                            aria-label="Size guide">
+                            Hướng dẫn chọn size
+                        </button>
+                    </div>
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="decreaseQty()"
+                                    aria-label="Decrease quantity">-</button>
+                                <input type="number" id="quantity-input" min="1" value="1" oninput="validateQty(this)"
+                                    aria-label="Quantity">
+                                <button class="qty-btn" onclick="increaseQty()"
+                                    aria-label="Increase quantity">+</button>
+                            </div>
+                            <button class="btn-wishlist" id="btn-wishlist" onclick="toggleWishlist()"
+                                aria-label="Add to wishlist">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <!-- Row 2: Main Actions -->
+                        <div class="action-buttons-row">
+                            <button class="btn-add-cart" onclick="addToCartFromDetail()">
+                                THÊM VÀO GIỎ HÀNG
+                            </button>
+                            <button class="btn-buy-now" onclick="buyNow()">
+                                MUA NGAY
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Details Accordion -->
+                    <div class="product-accordion">
+                        <details class="accordion-item" open> <!-- Default open Description -->
+                            <summary class="accordion-header">
+                                <span class="header-content"><i class="fa-solid fa-circle-info"></i> Mô tả sản
+                                    phẩm</span>
+                                <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                            </summary>
+                            <div class="accordion-body" id="pm-desc">Loading...</div>
+                        </details>
+                        <details class="accordion-item">
+                            <summary class="accordion-header">
+                                <span class="header-content"><i class="fa-solid fa-shirt"></i> Chất liệu & Bảo quản</span>
+                                <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                            </summary>
+                            <div class="accordion-body">
+                                <ul style="padding-left:20px; margin:0;">
+                                    <li>Cotton 100% Premium</li>
+                                    <li>Giặt máy ở nhiệt độ bình thường</li>
+                                    <li>Không dùng thuốc tẩy mạnh</li>
+                                </ul>
+                            </div>
+                        </details>
+                        <details class="accordion-item">
+                            <summary class="accordion-header">
+                                <span class="header-content"><i class="fa-solid fa-truck-fast"></i> Giao hàng & Đổi trả</span>
+                                <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                            </summary>
+                            <div class="accordion-body">
+                                <p><i class="fa-solid fa-check" style="color:#2ecc71"></i> Freeship đơn từ 500k</p>
+                                <p><i class="fa-solid fa-rotate-left" style="color:#2ecc71"></i> Đổi trả trong 30 ngày</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+            </main>
+
+            <!-- REVIEWS MOVED TO LEFT COLUMN -->
+
+            <!-- RELATED PRODUCTS -->
+            <section class="pm-related-section">
+                <h2>Có Thể Bạn Sẽ Thích</h2>
+                <div id="pm-related-container"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- SIZE CHART MODAL -->
+    <div id="size-chart-modal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:4000; align-items:center; justify-content:center;">
+        <div
+            style="background:#fff; max-width:700px; width:90%; padding:40px; position:relative; border-radius:0; max-height:80vh; overflow-y:auto;">
+            <span onclick="document.getElementById('size-chart-modal').style.display='none'"
+                style="position:absolute; top:20px; right:20px; font-size:30px; cursor:pointer; color:#000;">&times;</span>
+
+            <h2
+                style="margin-bottom:25px; font-size:22px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">
+                Hướng Dẫn Chọn Size</h2>
+
+            <h3 style="font-size:16px; margin-bottom:15px; font-weight:600;">Áo (Shirt/T-shirt)</h3>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:30px; font-size:13px;">
+                <thead>
+                    <tr style="background:#f5f5f5;">
+                        <th style="padding:12px; text-align:left; border:1px solid #ddd;">Size</th>
+                        <th style="padding:12px; text-align:center; border:1px solid #ddd;">Chiều rộng vai (cm)</th>
+                        <th style="padding:12px; text-align:center; border:1px solid #ddd;">Vòng ngực (cm)</th>
+                        <th style="padding:12px; text-align:center; border:1px solid #ddd;">Chiều dài (cm)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding:10px; border:1px solid #ddd; font-weight:500;">S</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">42-44</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">86-90</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">66-68</td>
+                    </tr>
+                    <tr style="background:#fafafa;">
+                        <td style="padding:10px; border:1px solid #ddd; font-weight:500;">M</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">44-46</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">90-94</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">68-70</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:10px; border:1px solid #ddd; font-weight:500;">L</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">46-48</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">94-98</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">70-72</td>
+                    </tr>
+                    <tr style="background:#fafafa;">
+                        <td style="padding:10px; border:1px solid #ddd; font-weight:500;">XL</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">48-50</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">98-102</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">72-74</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="font-size:16px; margin-bottom:15px; font-weight:600;">Quần (Pants)</h3>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:20px; font-size:13px;">
+                <thead>
+                    <tr style="background:#f5f5f5;">
+                        <th style="padding:12px; text-align:left; border:1px solid #ddd;">Size</th>
+                        <th style="padding:12px; text-align:center; border:1px solid #ddd;">Vòng eo (cm)</th>
+                        <th style="padding:12px; text-align:center; border:1px solid #ddd;">Vòng mông (cm)</th>
+                        <th style="padding:12px; text-align:center; border:1px solid #ddd;">Chiều dài (cm)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding:10px; border:1px solid #ddd; font-weight:500;">28</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">68-71</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">88-91</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">98-100</td>
+                    </tr>
+                    <tr style="background:#fafafa;">
+                        <td style="padding:10px; border:1px solid #ddd; font-weight:500;">29</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">71-74</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">91-94</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">100-102</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:10px; border:1px solid #ddd; font-weight:500;">30</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">74-77</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">94-97</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">102-104</td>
+                    </tr>
+                    <tr style="background:#fafafa;">
+                        <td style="padding:10px; border:1px solid #ddd; font-weight:500;">31</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">77-80</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">97-100</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">104-106</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:10px; border:1px solid #ddd; font-weight:500;">32</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">80-84</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">100-104</td>
+                        <td style="padding:10px; border:1px solid #ddd; text-align:center;">106-108</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="font-size:12px; color:#757575; margin-top:20px;">
+                <strong>Lưu ý:</strong> Số đo có thể chênh lệch ±2cm. Nếu bạn đang phân vân giữa 2 size, chọn size lớn
+                hơn để thoải mái hơn.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+        <script src="js/main.js"></script>
+
+
+    <!-- SIZE CHART MODAL -->
+    <div class="modal" id="size-chart-modal" style="display:none;">
+        <div class="modal-content" style="max-width:700px; padding:30px;">
+            <span onclick="document.getElementById('size-chart-modal').style.display='none'"
+                style="position:absolute; top:20px; right:20px; font-size:30px; cursor:pointer; color:#999;">&times;</span>
+
+            <h2 style="margin-bottom:20px; text-align:center; color:#333;">📏 HƯỚNG DẪN CHỌN SIZE</h2>
+
+            <div style="margin-bottom:30px;">
+                <h3 style="margin-bottom:15px; color:#ed1c24;">BẢNG SIZE</h3>
+                <table style="width:100%; border-collapse:collapse;">
+                    <thead>
+                        <tr style="background:#f5f5f5;">
+                            <th style="padding:12px; border:1px solid #ddd;">Size</th>
+                            <th style="padding:12px; border:1px solid #ddd;">Vai (cm)</th>
+                            <th style="padding:12px; border:1px solid #ddd;">Ngực (cm)</th>
+                            <th style="padding:12px; border:1px solid #ddd;">Eo (cm)</th>
+                            <th style="padding:12px; border:1px solid #ddd;">Dài áo (cm)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #ddd; font-weight:bold; text-align:center;">S</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">40</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">88-92</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">68-72</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">65</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #ddd; font-weight:bold; text-align:center;">M</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">42</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">92-96</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">72-76</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">67</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #ddd; font-weight:bold; text-align:center;">L</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">44</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">96-100</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">76-80</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">69</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:10px; border:1px solid #ddd; font-weight:bold; text-align:center;">XL
+                            </td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">46</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">100-104</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">80-84</td>
+                            <td style="padding:10px; border:1px solid #ddd; text-align:center;">71</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="background:#fff3cd; padding:15px; border-radius:8px; border-left:4px solid #ffc107;">
+                <p style="margin:0; font-size:14px; color:#856404;">
+                    <strong>💡 Lưu ý:</strong> Nếu số đo của bạn nằm giữa 2 size, chọn size lớn hơn để thoải mái hơn.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECENTLY VIEWED SECTION -->
+    <section id="recently-viewed" style="max-width:1200px; margin:50px auto; padding:0₫20px; display:none;">
+        <h2 style="text-align:center; margin-bottom:30px; letter-spacing:2px; font-weight:700;">ĐÃ XEM GẦN ĐÂY</h2>
+        <div id="recently-viewed-products"
+            style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:20px;"></div>
+    </section>
+
+    <!-- LIVE CHAT / CONTACT WIDGET -->
+    <style>
+        .contact-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0₫4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px) scale(1.05) !important;
+            box-shadow: 0₫8px 25px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+
+    <div id="contact-widget"
+        style="position:fixed; bottom:30px; right:30px; z-index:9999; display:flex; flex-direction:column; gap:15px;">
+        <!-- Zalo - Full Icon -->
+        <a href="https://zalo.me/0988888888" target="_blank" class="contact-btn"
+            style="background: transparent; padding: 0;">
+            <img src="zalo_icon.png" style="width:100%; height:100%; object-fit: contain;">
+        </a>
+
+        <!-- Hotline - Full Icon -->
+        <a href="tel:0988888888" class="contact-btn" style="background: transparent; padding: 0;">
+            <img src="phone_icon.png" style="width:100%; height:100%; object-fit: contain;">
+        </a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Header Actions Helpers
+        // Header Actions Helpers
+        // Header Actions Helpers
+        // Header Actions Helpers
+        function openSearchModal() {
+            // Focus Main Search Input
+            const searchInput = document.getElementById('header-search-input');
+            if (searchInput) {
+                searchInput.focus();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                // Fallback if search input not found
+                const term = prompt("Nhập từ khóa tìm kiếm:");
+                if (term) window.location.href = `/?search=${encodeURIComponent(term)}`;
+            }
+        }
+        function openLoginModal() {
+            // Check if user is logged in (mock check)
+            const token = localStorage.getItem('userToken'); // Example
+            if (token) {
+                window.location.href = '/profile.html';
+            } else {
+                window.location.href = '/login.html';
+            }
+        }
+    </script>
+
+</body>
+
+</html>

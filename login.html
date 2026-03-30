@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - CCMK Fashion</title>
+    <link rel="icon" href="https://via.placeholder.com/32/ed1c24/ffffff?text=CK">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style-premium.css">
+</head>
+
+<body class="auth-body">
+    <div class="form-box">
+        <h2>Đăng Nhập</h2>
+        <input type="email" id="email" placeholder="Email của bạn">
+        <input type="password" id="password" placeholder="Mật khẩu">
+        <button onclick="handleLogin()">ĐĂNG NHẬP</button>
+
+        <div class="links">
+            <a href="index.html">← Về trang chủ</a> |
+            <a href="register.html">Chưa có tài khoản?</a> |
+            <a href="forgot-password.html" style="color:#ed1c24">Quên mật khẩu?</a>
+        </div>
+    </div>
+
+    <script>
+        async function handleLogin() {
+            // 1. Lấy thông tin người dùng nhập vào ô input
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Kiểm tra xem đã nhập chưa
+            if (!email || !password) {
+                alert("Vui lòng nhập đầy đủ email và mật khẩu!");
+                return;
+            }
+
+            // 2. Gửi về Server Node.js (cổng 5000) để kiểm tra
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+
+                const data = await response.json();
+
+                // 3. Xử lý kết quả trả về
+                if (data.success) {
+                    // Lưu thông tin người dùng
+                    localStorage.setItem('user', JSON.stringify(data.user));
+
+                    // Thông báo một lần duy nhất
+                    alert("✅ Đăng nhập thành công! Xin chào " + data.user.FullName);
+
+                    // --- PHÂN QUYỀN & ĐIỀU HƯỚNG ---
+                    if (data.user.Role === 'Admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                } else {
+                    // Nếu thất bại (VD: sai mật khẩu)
+                    alert("❌ Lỗi: " + data.message);
+                }
+            } catch (error) {
+                console.error(error);
+                alert("⚠️ Lỗi: Không kết nối được với Server Backend!");
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+    </script>
+    <script>
+        // --- DYNAMIC CONFIG ---
+        fetch('/api/config')
+            .then(res => res.json())
+            .then(data => {
+                // Login has no logo currently, but good to have ready
+            }).catch(e => { });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký - CCMK Fashion</title>
+    <link rel="icon" href="https://via.placeholder.com/32/ed1c24/ffffff?text=CK">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style-premium.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #c0392b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #a93226;
+        }
+
+        .links {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #3498db;
+        }
+    </style>
+</head>
+
+<body class="auth-body">
+    <div class="form-box">
+        <h2>Đăng Ký Tài Khoản</h2>
+
+        <input type="text" id="fullName" placeholder="Họ và tên">
+        <input type="email" id="email" placeholder="Email (Ví dụ: abc@gmail.com)">
+        <input type="password" id="password" placeholder="Mật khẩu">
+        <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu">
+
+        <button onclick="handleRegister()">ĐĂNG KÝ</button>
+
+        <div class="links">
+            <a href="login.html">Đã có tài khoản? Đăng nhập ngay</a>
+        </div>
+    </div>
+
+    <script>
+        // --- DYNAMIC CONFIG ---
+        fetch('/api/config')
+            .then(res => res.json())
+            .then(data => {
+                // Register has no logo currently, but good to have ready
+            }).catch(e => { });
+
+        async function handleRegister() {
+            // 1. Lấy dữ liệu từ ô nhập
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // 2. Kiểm tra dữ liệu
+            if (!fullName || !email || !password) {
+                return alert("Vui lòng nhập đầy đủ thông tin!");
+            }
+            if (password !== confirmPassword) {
+                return alert("Mật khẩu nhập lại không khớp!");
+            }
+
+            // 3. Gửi về Server (API thật)
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName, email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert("🎉 Đăng ký thành công! Hãy đăng nhập.");
+                    window.location.href = 'login.html'; // Chuyển sang trang đăng nhập
+                } else {
+                    alert("Lỗi: " + data.message); // Ví dụ: Email đã tồn tại
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Lỗi kết nối Server! Bạn đã bật 'node server.js' chưa?");
+            }
+        }
+    </script>
+</body>
+
+</html>

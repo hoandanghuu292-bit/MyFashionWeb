@@ -1,0 +1,89 @@
+﻿/* ========================================
+   SWIPER CAROUSEL FOR PRODUCT GALLERY
+   Override grid/sidebar with modern carousel
+======================================== */
+
+/* Hide previous gallery styles */
+.pm-thumbnails,
+.pm-main-image,
+.pm-image-grid {
+    display: none !important;
+}
+
+/* Swiper Container */
+.swiper-product-gallery {
+    width: 100% !important;
+    height: 500px !important;
+    background: #f8f8f8 !important;
+}
+
+.swiper-product-gallery .swiper-slide {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #f8f8f8 !important;
+}
+
+.swiper-product-gallery .swiper-slide img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    max-height: 500px !important;
+    cursor: zoom-in !important;
+}
+
+/* Navigation Arrows */
+.swiper-button-next,
+.swiper-button-prev {
+    color: #000 !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    transition: all 0.3s ease !important;
+}
+
+.swiper-button-next:after,
+.swiper-button-prev:after {
+    font-size: 18px !important;
+    font-weight: bold !important;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    transform: scale(1.1) !important;
+}
+
+/* Pagination Dots */
+.swiper-pagination-bullet {
+    width: 8px !important;
+    height: 8px !important;
+    background: #999 !important;
+    opacity: 0.5 !important;
+}
+
+.swiper-pagination-bullet-active {
+    background: #000 !important;
+    opacity: 1 !important;
+    width: 24px !important;
+    border-radius: 4px !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .swiper-product-gallery {
+        height: 400px !important;
+    }
+    
+    .swiper-button-next,
+    .swiper-button-prev {
+        width: 36px !important;
+        height: 36px !important;
+    }
+    
+    .swiper-button-next:after,
+    .swiper-button-prev:after {
+        font-size: 14px !important;
+    }
+}
