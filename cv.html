@@ -1,0 +1,582 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Đặng Hữu Hoàn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: #1a1a1a;
+            background: #f0f0f0;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            background: #fff;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+            display: flex;
+        }
+
+        /* CỘT TRÁI */
+        .sidebar {
+            width: 68mm;
+            background: #0d2137;
+            color: #fff;
+            padding: 35px 22px;
+            flex-shrink: 0;
+        }
+
+        .avatar-box {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1976d2, #1976d2);
+            border: 3px solid #1976d2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 auto 12px;
+            letter-spacing: 1px;
+        }
+
+        .name-side {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1976d2;
+            letter-spacing: 0.5px;
+        }
+
+        .role-side {
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 3px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 24px;
+        }
+
+        .sidebar-title {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #1976d2;
+            border-bottom: 1px solid #1976d244;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 9px;
+            font-size: 11px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .contact-icon {
+            color: #1976d2;
+            font-size: 11px;
+            margin-top: 1px;
+            flex-shrink: 0;
+            width: 14px;
+        }
+
+        .skill-group {
+            margin-bottom: 12px;
+        }
+
+        .skill-label {
+            font-size: 10px;
+            color: #aaa;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .tag {
+            background: rgba(25,118,210,0.12);
+            color: #1976d2;
+            border: 1px solid rgba(25,118,210,0.35);
+            padding: 2px 7px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .lang-name { font-size: 11px; color: #ccc; }
+
+        .lang-bar {
+            width: 55px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .lang-fill {
+            height: 100%;
+            background: #1976d2;
+            border-radius: 2px;
+        }
+
+        /* CỘT PHẢI */
+        .main {
+            flex: 1;
+            padding: 35px 30px;
+        }
+
+        .main-header {
+            border-bottom: 2.5px solid #0d2137;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+
+        .main-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0d2137;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .main-name span {
+            color: #1976d2;
+        }
+
+        .main-role {
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+            margin-top: 5px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .objective {
+            font-size: 12px;
+            color: #444;
+            line-height: 1.7;
+            margin-top: 10px;
+            border-left: 3px solid #1976d2;
+            padding-left: 12px;
+            font-style: italic;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #0d2137;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(to right, #1976d2, transparent);
+        }
+
+        /* PROJECT */
+        .project-card {
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            position: relative;
+            border-left: 3px solid #1976d2;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+
+        .project-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0d2137;
+        }
+
+        .project-period {
+            font-size: 10px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .project-tech {
+            font-size: 10.5px;
+            color: #1976d2;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .project-link {
+            font-size: 10px;
+            color: #1976d2;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            margin-bottom: 7px;
+            font-weight: 500;
+        }
+
+        .project-bullets {
+            list-style: none;
+            padding: 0;
+        }
+
+        .project-bullets li {
+            font-size: 11.5px;
+            color: #444;
+            line-height: 1.65;
+            padding-left: 12px;
+            position: relative;
+            margin-bottom: 2px;
+        }
+
+        .project-bullets li::before {
+            content: '▸';
+            color: #1976d2;
+            position: absolute;
+            left: 0;
+            font-size: 10px;
+        }
+
+        /* EDUCATION */
+        .edu-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+        .edu-dot {
+            width: 10px;
+            height: 10px;
+            background: #1976d2;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .edu-school {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0d2137;
+        }
+
+        .edu-major {
+            font-size: 11.5px;
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .edu-period {
+            font-size: 10px;
+            color: #999;
+            margin-top: 2px;
+            font-style: italic;
+        }
+
+        /* STRENGTHS */
+        .strength-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .strength-item {
+            background: #f8f8f8;
+            border-radius: 5px;
+            padding: 9px 12px;
+            border-left: 2px solid #0d2137;
+        }
+
+        .strength-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #0d2137;
+            margin-bottom: 2px;
+        }
+
+        .strength-desc {
+            font-size: 10px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* PRINT */
+        @media print {
+            body { background: #fff; }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(25,118,210,0.4);
+            z-index: 999;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .print-btn:hover { background: #1565c0; }
+
+        @media print { .print-btn { display: none; } }
+    </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ Xuất PDF</button>
+
+<div class="page">
+
+    <!-- CỘT TRÁI -->
+    <div class="sidebar">
+
+        <div class="avatar-box">
+            <div class="avatar">ĐH</div>
+            <div class="name-side">Đặng Hữu Hoàn</div>
+            <div class="role-side">Web Developer</div>
+        </div>
+
+        <!-- LIÊN HỆ -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">Liên hệ</div>
+
+            <div class="contact-item">
+                <span class="contact-icon">📞</span>
+                <span>0369 765 626</span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">✉️</span>
+                <span>hoandanghuu292<br>@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">🐙</span>
+                <span>github.com/<br>hoandanghuu292-bit</span>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">📍</span>
+                <span>Hà Nội, Việt Nam</span>
+            </div>
+        </div>
+
+        <!-- KỸ NĂNG -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">Kỹ năng</div>
+
+            <div class="skill-group">
+                <div class="skill-label">Backend</div>
+                <div class="skill-tags">
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Express.js</span>
+                    <span class="tag">REST API</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <div class="skill-label">Database</div>
+                <div class="skill-tags">
+                    <span class="tag">SQL Server</span>
+                    <span class="tag">SQL</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <div class="skill-label">Frontend</div>
+                <div class="skill-tags">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <div class="skill-label">Công cụ</div>
+                <div class="skill-tags">
+                    <span class="tag">Git</span>
+                    <span class="tag">GitHub</span>
+                    <span class="tag">VS Code</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI TOOLS -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">AI Tools</div>
+            <div class="skill-group">
+                <div class="skill-tags">
+                    <span class="tag">ChatGPT</span>
+                    <span class="tag">Copilot</span>
+                    <span class="tag">Gemini</span>
+                </div>
+            </div>
+            <div style="font-size:9.5px; color:#aaa; margin-top:6px; line-height:1.5;">
+                Sử dụng AI để hỗ trợ debug, gợi ý code và tăng tốc phát triển
+            </div>
+        </div>
+
+        <!-- NGÔN NGỮ -->
+        <div class="sidebar-section">
+            <div class="sidebar-title">Ngôn ngữ</div>
+            <div class="lang-item">
+                <span class="lang-name">Tiếng Việt</span>
+                <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+            </div>
+            <div class="lang-item">
+                <span class="lang-name">Tiếng Anh</span>
+                <div class="lang-bar"><div class="lang-fill" style="width:20%"></div></div>
+            </div>
+            <div style="font-size:9px; color:#888; margin-top:4px;">(Đọc tài liệu kỹ thuật cơ bản)</div>
+        </div>
+
+    </div>
+
+    <!-- CỘT PHẢI -->
+    <div class="main">
+
+        <div class="main-header">
+            <div class="main-name">Đặng Hữu <span>Hoàn</span></div>
+            <div class="main-role">Fresher Web Developer · Full-Stack</div>
+            <p class="objective">
+                Sinh viên IT đam mê lập trình web, có khả năng tự học và giải quyết vấn đề thực tế. 
+                Tìm kiếm cơ hội thực tập / fresher để ứng dụng kỹ năng Node.js và JavaScript vào môi trường làm việc chuyên nghiệp.
+            </p>
+        </div>
+
+        <!-- DỰ ÁN -->
+        <div class="section">
+            <div class="section-title">🚀 Dự án cá nhân</div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-name">MyFashionWeb — Website Thương mại Điện tử</div>
+                    <div class="project-period">2024 – 2025</div>
+                </div>
+                <div class="project-tech">Node.js · Express.js · SQL Server · Vanilla JavaScript · HTML/CSS</div>
+                <a class="project-link" href="https://github.com/hoandanghuu292-bit/MyFashionWeb">
+                    🔗 github.com/hoandanghuu292-bit/MyFashionWeb
+                </a>
+                <ul class="project-bullets">
+                    <li>Xây dựng ứng dụng thương mại điện tử <strong>full-stack hoàn chỉnh</strong> từ giao diện đến backend và cơ sở dữ liệu</li>
+                    <li><strong>Refactor codebase</strong> từ ~1.400 dòng JS nhúng trong HTML sang kiến trúc module rõ ràng (js/main.js), cải thiện đáng kể khả năng bảo trì</li>
+                    <li>Đồng bộ <strong>giỏ hàng real-time</strong> giữa các trang thông qua localStorage</li>
+                    <li>Áp dụng <strong>bảo mật XSS Sanitization</strong> (escapeHtml) cho toàn bộ nội dung động</li>
+                    <li>Kiểm tra <strong>tồn kho server-side</strong> trước khi xác nhận đơn hàng, ngăn người dùng qua mặt hệ thống</li>
+                    <li>Admin Dashboard tích hợp <strong>biểu đồ doanh thu</strong> (Chart.js), quản lý sản phẩm & đơn hàng</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HỌC VẤN -->
+        <div class="section">
+            <div class="section-title">🎓 Học vấn</div>
+            <div class="edu-item">
+                <div>
+                    <div class="edu-dot"></div>
+                </div>
+                <div>
+                    <div class="edu-school">Trường Đại học Kinh doanh và Công nghệ Hà Nội</div>
+                    <div class="edu-major">Chuyên ngành: Công nghệ thông tin</div>
+                    <div class="edu-period">Đang theo học · Dự kiến tốt nghiệp: 2026</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ĐIỂM MẠNH -->
+        <div class="section">
+            <div class="section-title">💡 Điểm mạnh</div>
+            <div class="strength-grid">
+                <div class="strength-item">
+                    <div class="strength-title">Tự học nhanh</div>
+                    <div class="strength-desc">Tự nghiên cứu và áp dụng công nghệ mới vào dự án thực tế</div>
+                </div>
+                <div class="strength-item">
+                    <div class="strength-title">Tư duy hệ thống</div>
+                    <div class="strength-desc">Nhìn thấy mối liên hệ giữa Frontend, Backend và Database</div>
+                </div>
+                <div class="strength-item">
+                    <div class="strength-title">Giải quyết vấn đề</div>
+                    <div class="strength-desc">Phân tích và fix lỗi kỹ thuật trong codebase thực tế</div>
+                </div>
+                <div class="strength-item">
+                    <div class="strength-title">Chú trọng chất lượng</div>
+                    <div class="strength-desc">Quan tâm đến Clean Code, bảo mật và trải nghiệm người dùng</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MỤC TIÊU -->
+        <div class="section">
+            <div class="section-title">🎯 Mục tiêu nghề nghiệp</div>
+            <p style="font-size:12px; color:#444; line-height:1.75;">
+                Mong muốn được gia nhập môi trường làm việc chuyên nghiệp để phát triển kỹ năng lập trình web thực chiến.
+                Định hướng trở thành <strong>Full-Stack Developer</strong> với thế mạnh Backend (Node.js) trong vòng 2–3 năm tới.
+                Sẵn sàng học hỏi, đóng góp và phát triển cùng đội ngũ.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
